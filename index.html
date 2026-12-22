@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIGNAL // 23.12</title>
+  <style>
+    body {
+      background-color: #080808;
+      color: #00ff66;
+      font-family: "Courier New", Courier, monospace;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      text-align: center;
+      user-select: none;
+    }
+
+    #timer {
+      font-size: min(9vw, 4.5rem);
+      letter-spacing: 0.15em;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 10px rgba(0, 255, 102, 0.4);
+    }
+
+    #hint {
+      color: #888;
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+    }
+
+    #cipher {
+      max-width: 90vw;
+      margin-top: 1.5rem;
+      font: inherit;
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      overflow-wrap: anywhere;
+      -webkit-user-select: all;
+      user-select: all;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="timer">00:00:00:00</div>
+  <div id="hint">ОЖИДАНИЕ СИНХРОНИЗАЦИИ...</div>
+  <code id="cipher" hidden></code>
+
+  <script>
+    // Строго 23 декабря 2026, 18:30 по Таллинну
+    const targetDate = Date.parse("2026-12-23T18:30:00+02:00");
+
+    const timer = document.getElementById("timer");
+    const hint = document.getElementById("hint");
+    const cipher = document.getElementById("cipher");
+
+    const pad = (n) => String(n).padStart(2, "0");
+
+    function updateTimer() {
+      const distance = targetDate - Date.now();
+
+      if (distance <= 0) {
+        timer.textContent = "ДОСТУП ОТКРЫТ";
+        hint.textContent = "СИГНАЛ ПОЛУЧЕН";
+
+        cipher.textContent = "sggkh://blfgf.yv/CPNWvXVEq3l?hr=sgd42RNkg21W3Y06";
+        cipher.hidden = false;
+
+        return;
+      }
+
+      const totalSeconds = Math.ceil(distance / 1000);
+
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor(totalSeconds / 3600) % 24;
+      const minutes = Math.floor(totalSeconds / 60) % 60;
+      const seconds = totalSeconds % 60;
+
+      timer.textContent =
+        `${pad(days)}:${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+
+      setTimeout(updateTimer, distance % 1000 || 1000);
+    }
+
+    updateTimer();
+  </script>
+
+</body>
+</html>
